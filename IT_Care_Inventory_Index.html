@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT CARE INVENTORY</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0d0d0d;color:white;padding-bottom:90px;}
+.header{background:#000;padding:20px;display:flex;justify-content:space-between;align-items:center;}
+.logo h1{color:#ff3b3b;font-size:30px;}
+.logo p{letter-spacing:3px;color:#aaa;}
+.top-icons{display:flex;gap:20px;font-size:25px;}
+.tab{display:flex;justify-content:center;background:#111;}
+.tab button{flex:1;padding:15px;border:none;background:none;color:#888;font-size:16px;}
+.tab .active{color:#ff3b3b;border-bottom:3px solid #ff3b3b;}
+.container{padding:15px;}
+.search{background:#1a1a1a;border:1px solid #333;padding:15px;border-radius:15px;margin-bottom:15px;}
+.search input{width:100%;background:none;border:none;color:white;font-size:16px;outline:none;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;}
+.stat-card{background:#1a1a1a;padding:20px;border-radius:20px;}
+.stat-card h2{font-size:40px;color:#ff3b3b;}
+.stat-card p{color:#aaa;}
+.item-card{background:#161616;border:1px solid #2c2c2c;border-radius:20px;padding:20px;margin-bottom:15px;}
+.item-top{display:flex;justify-content:space-between;align-items:center;}
+.item-name{font-size:26px;font-weight:600;}
+.category{color:#888;font-size:14px;margin-top:5px;}
+.stock{font-size:48px;font-weight:700;color:#ff3b3b;}
+.stock span{font-size:20px;color:#fff;}
+.btn-group{display:flex;gap:10px;margin-top:20px;}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;color:white;font-weight:600;cursor:pointer;}
+.add{background:#28a745;}
+.use{background:#ff9800;}
+.damage{background:#dc3545;}
+.bottom-nav{position:fixed;bottom:0;width:100%;background:#111;display:flex;justify-content:space-around;padding:15px;border-top:1px solid #333;}
+.nav-item{text-align:center;color:#888;font-size:14px;}
+.nav-item.active{color:#ff3b3b;}
+.fab{position:fixed;right:20px;bottom:90px;width:65px;height:65px;background:#ff3b3b;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:40px;color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo"><h1>IT CARE</h1><p>INVENTORY</p></div>
+<div class="top-icons">⚙️ ➕</div>
+</div>
+<div class="tab">
+<button class="active">ITEM LIST</button>
+<button>RIWAYAT</button>
+</div>
+<div class="container">
+<div class="search"><input type="text" placeholder="Cari Item..."></div>
+<div class="stats">
+<div class="stat-card"><h2 id="totalItem">5</h2><p>Total Jenis Item</p></div>
+<div class="stat-card"><h2 id="totalStock">66</h2><p>Total Stok</p></div>
+</div>
+<div id="listItem"></div>
+</div>
+<div class="fab">+</div>
+<div class="bottom-nav">
+<div class="nav-item">🏠<br>Beranda</div>
+<div class="nav-item active">📦<br>Item</div>
+<div class="nav-item">📄<br>Transaksi</div>
+<div class="nav-item">👤<br>Akun</div>
+</div>
+<script>
+const items=[
+{nama:"SSD 256GB",kategori:"Storage",stok:25},
+{nama:"RAM DDR4 8GB",kategori:"Memory",stok:15},
+{nama:"Keyboard Laptop",kategori:"Accessories",stok:8},
+{nama:"LCD 14.0 LED",kategori:"Sparepart",stok:6},
+{nama:"Baterai Laptop",kategori:"Sparepart",stok:12}
+];
+function render(){
+let html=''; let total=0;
+items.forEach((item,index)=>{
+total+=item.stok;
+html+=`<div class="item-card">
+<div class="item-top">
+<div><div class="item-name">${item.nama}</div><div class="category">${item.kategori}</div></div>
+<div class="stock">${item.stok}<span> PCS</span></div>
+</div>
+<div class="btn-group">
+<button class="btn add" onclick="tambah(${index})">+ Tambah Item</button>
+<button class="btn use" onclick="pakai(${index})">- Sudah Dipakai</button>
+<button class="btn damage" onclick="rusak(${index})">× Rusak/Keluar</button>
+</div></div>`;
+});
+document.getElementById("listItem").innerHTML=html;
+document.getElementById("totalItem").innerText=items.length;
+document.getElementById("totalStock").innerText=total;
+}
+function tambah(id){let q=parseInt(prompt("Jumlah tambah stok")); if(!q)return; items[id].stok+=q; render();}
+function pakai(id){let q=parseInt(prompt("Jumlah dipakai")); if(!q)return; items[id].stok=Math.max(0,items[id].stok-q); render();}
+function rusak(id){let q=parseInt(prompt("Jumlah rusak/keluar")); if(!q)return; items[id].stok=Math.max(0,items[id].stok-q); render();}
+render();
+</script>
+</body>
+</html>
